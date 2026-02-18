@@ -1,0 +1,5 @@
+Person 1 has Person 2
+Person 2 has Person 3
+Person 3 has Person 5
+Person 4 has Person 1
+Person 5 has Person 4
