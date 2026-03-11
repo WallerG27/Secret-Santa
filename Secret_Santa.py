@@ -1,11 +1,11 @@
 # This is a comment
-# This is for giving each person a random other person for "Secret Santa"
+# This is for giving each person a random other person for "Secret Santa."
 import random
 import smtplib
 from datetime import datetime
 from email.message import EmailMessage
 
-# I'm importing the email and it's password from a different file for security reasons, I don't want to share that info on github
+# I'm importing the email and its password from a different file for security reasons. I don't want to share that info on github
 from Email_Info import EMAIL, PASSWORD
 
 # -*- coding: utf-8 -*-
@@ -17,13 +17,13 @@ Created on Wed Dec  6 19:09:46 2023
 (Got signed up to create a Secret Santa Randomizer for the family, no more names in hats)
 
 Created on Thu Nov  7 16:05:48 2024
-(I removed some bugs, like the ability to get yourself, and separted the project because it could now email you! or you know not.)
+(I removed some bugs, like the ability to get yourself, and separated the project because it could now email you, or you know not.)
 
 Created on Thu Nov  13 1:11:00 2025
 (Combined the projects back into one project and added a menu.)
 
 Created on Thu Feb  5 16:08:48 2026
-(Worked on adding the random messsages to the email.)
+(Worked on adding the random messages to the email.)
 
 Created on Thu Feb  17 02:37:43 2026
 (Finished working on the email, fixed a few bugs, polished the program, only thought about crying once, while getting ready for GitHub!)
@@ -33,11 +33,11 @@ Created on Thu Feb  17 02:37:43 2026
 
 """
 To Do:
--Possibly add wait to the basic text versin so you don't have to do it yourself
+-Website?
+-Possibly add wait to the basic text version so you don't have to do it yourself
 -Allow you to add or open the list from the program
--Make a second menu to open the PeoplePlaying.txt file so you could add or remove someone without having to open the file yourself
--Add a way everyone can add a wish list and that is shown
--fix the randomperson function, it's a bit of a mess and I think I can make it better
+-Make a second menu to open the PeoplePlaying.txt file so you can add or remove someone without having to open the file yourself
+-Add a way for everyone to add a wish list, and that is shown
 """
 # Copied from 6.6 Cengage projects btw
 # Ends the menu
@@ -63,7 +63,7 @@ def menu():
         print(MENU)
         command = acceptCommand()  # Checks the input was vaild
         runCommand(command)  # After it was shown to be vaild it runs it
-        if command == QUIT:  # if command was quit it, well, quits
+        if command == QUIT:  # if command was quit, it, well, quits
             print("\nMerry, Soon to be, Christmas!")
             break
 
@@ -111,9 +111,7 @@ def nameList(fileName):
             newName.append(word)
 
 
-def randomPerson(
-    fileName,
-):  # This needs fixed and updating, look into stuffle from random
+def randomPerson(fileName):  # This needs to be fixed and updated, look into stuffle from random
     # opens and reads the file
     lines, tLines = readFile(fileName)
 
@@ -121,31 +119,22 @@ def randomPerson(
     lineNum = 1
     usedNum = []
 
-    # Loop for the random numbers
-    while (tLines + 1) != lineNum:
-        # Random person/number
+    # so the loop doesn't blow up
+    lineNum = 1
+    usedNum = []
+
+    # loop
+    while lineNum != tLines + 1:
+        # Gets a random number
         randomNum = random.randint(1, tLines)
-
-        # Doubles checks the random number isn't themselves
-        while randomNum == lineNum:
+        # Checks if the number is the same as the line number or if it has already been used; if it has, it gets a new number
+        while randomNum == lineNum or randomNum in usedNum:
             randomNum = random.randint(1, tLines)
-
-        # Checked the number hasn't been used yet
-        while randomNum in usedNum:
-            randomNum = random.randint(1, tLines)
-            if randomNum == lineNum:
-                randomNum = random.randint(
-                    1, tLines
-                )  # Looking back this is super dumb and I need to fix this
-        # Fixed last person getting themselves
-        if randomNum == tLines:
-            if lineNum == tLines:
-                randomPerson(fileName)
 
         # After all the checks adds the new number to the list
         usedNum.append(randomNum)
 
-        # Helps with the formating of the results
+        # Helps with the formatting of the results
         gifter = lines[lineNum - 1]
         gifter = gifter[:-1]
         giftGetter = lines[randomNum - 1]
@@ -241,7 +230,7 @@ def emailReveal():
         server.quit()
 
         print("""Email should have been sent
-        ***Double Check your junk mail!***
+        ***Double-check your junk mail!***
               """)
 
 
@@ -296,7 +285,7 @@ def shuffle():
     nameList(fileName)  # Creates a list with each name
     randomPerson(
         fileName
-    )  # Uses the list of names and shuffles it into random posistons
+    )  # Uses the list of names and shuffles it into random positions
 
 
 def readFile(file):
@@ -310,8 +299,9 @@ def readFile(file):
 
 # input
 def main():
-    menu()  # Opens the menu which will ask how to show the results
+    menu()  # Opens the menu, which will ask how to show the results
 
 
 if __name__ == "__main__":
     main()
+
